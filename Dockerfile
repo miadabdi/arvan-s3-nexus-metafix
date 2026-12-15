@@ -6,7 +6,8 @@ LABEL org.opencontainers.image.title="arvan-s3-nexus-metafix" \
       org.opencontainers.image.source="https://github.com/miadabdi/arvan-s3-nexus-metafix"
 
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
-COPY --chmod=0644 s3-resign-gateway.py /app/s3-resign-gateway.py
+WORKDIR /app
+COPY --chmod=0644 s3-resign-gateway.py ./
 USER 65534:65534
 EXPOSE 9000
 HEALTHCHECK --interval=10s --timeout=5s --start-period=5s --retries=6 \

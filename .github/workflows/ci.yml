@@ -16,17 +16,4 @@ jobs:
       - name: Build image (no push)
         run: docker build -t arvan-s3-nexus-metafix:ci .
       - name: Smoke test with dummy env
-        run: |
-          docker run -d --init --name gw \
-            -e S3GW_UPSTREAM=https://s3.invalid.example \
-            -e S3GW_REGION=dummy-region \
-            -e S3GW_BUCKET=dummy-bucket \
-            -e S3GW_ACCESS_KEY=dummy-access \
-            -e S3GW_SECRET_KEY=dummy-secret \
-            arvan-s3-nexus-metafix:ci
-          test "$(docker exec gw id -u)" = 65534
-          for i in $(seq 1 20); do
-            docker exec gw python -c "import os,urllib.request; urllib.request.urlopen('http://127.0.0.1:%s/_gateway/health' % os.environ.get('S3GW_PORT', '9000'), timeout=3)" && ok=1 && break
-            sleep 1
-          done
-          test "${ok:-0}" = 1 || { docker logs gw; exit 1; }
+        run: ./tests/smoke.sh arvan-s3-nexus-metafix:ci

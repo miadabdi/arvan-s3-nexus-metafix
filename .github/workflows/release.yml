@@ -12,6 +12,10 @@ jobs:
         with:
           persist-credentials: false
       - run: python3 -m unittest discover -s tests
+      - name: Build image (no push)
+        run: docker build -t arvan-s3-nexus-metafix:release .
+      - name: Smoke test with dummy env
+        run: ./tests/smoke.sh arvan-s3-nexus-metafix:release
   publish:
     needs: test
     runs-on: ubuntu-latest

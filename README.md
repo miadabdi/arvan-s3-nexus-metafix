@@ -19,6 +19,8 @@ with `x-amz-meta-a-b: 1` returns 200. The bug is on the store side; this
 gateway is a workaround, not a fix. Drop it once the store handles dotted
 names.
 
+**Image tags below 0.1.1 are broken (the container cannot start as non-root); use 0.1.1 or newer.**
+
 ## What it does
 
 ```
@@ -56,7 +58,7 @@ Missing or invalid configuration exits at start with the exception class only.
 ```yaml
 services:
   s3-gateway:
-    image: <dockerhub-user>/arvan-s3-nexus-metafix:0.1.0
+    image: <dockerhub-user>/arvan-s3-nexus-metafix:0.1.1
     restart: unless-stopped
     init: true                    # see "Stopping" below
     user: "65534:65534"
